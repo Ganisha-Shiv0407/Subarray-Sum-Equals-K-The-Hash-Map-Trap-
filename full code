@@ -1,0 +1,20 @@
+def subarraySum(nums: list[int], k: int) -> int:
+    # Maps prefix sum -> frequency of occurrence
+    prefix_sums = {0: 1} 
+    current_sum = 0
+    count = 0
+    
+    for num in nums:
+        current_sum += num
+        
+        # Check if a matching prefix exists to create target k
+        if (current_sum - k) in prefix_sums:
+            count += prefix_sums[current_sum - k]
+            
+        # Record the current prefix sum
+        prefix_sums[current_sum] = prefix_sums.get(current_sum, 0) + 1
+        
+    return count
+
+# Example usage:
+# nums = [1, -1, 1, 1, 1], k = 2 -> Returns 4
